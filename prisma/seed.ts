@@ -96,7 +96,6 @@ async function main() {
     const has = await prisma.salaryComponent.count({ where: { employeeId: empIds[code], name: 'Basic' } });
     if (!has) await prisma.salaryComponent.create({ data: { employeeId: empIds[code], name: 'Basic', type: 'EARNING', amount: basic, effectiveFrom: new Date('2024-01-15') } });
   }
-  // 6 example employees in every department (safe to run again)
   const samples: [string, string, Gender][] = [
     ['Aarav', 'Sharma', Gender.MALE], ['Priya', 'Das', Gender.FEMALE], ['Rohan', 'Gupta', Gender.MALE],
     ['Sneha', 'Iyer', Gender.FEMALE], ['Arjun', 'Sen', Gender.MALE], ['Ananya', 'Roy', Gender.FEMALE],
