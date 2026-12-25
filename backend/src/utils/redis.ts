@@ -1,4 +1,3 @@
-// Upstash Redis for rate limits. Without REDIS_URL, limits are kept in memory.
 import Redis from 'ioredis';
 import type { Options, Store } from 'express-rate-limit';
 
