@@ -44,7 +44,6 @@ export const employeeFields = (lk: any, editing: boolean, superAdmin: boolean): 
 ];
 
 export const toForm = (e: any) => ({
-  // DB returns null for empty fields; the form schema rejects null and silently blocks Save
   ...Object.fromEntries(Object.entries(e).map(([k, v]) => [k, v ?? ''])), dateOfBirth: dateInput(e.dateOfBirth), joiningDate: dateInput(e.joiningDate), skills: (e.skills ?? []).join(', '),
   departmentId: e.departmentId ?? '', designationId: e.designationId ?? '', managerId: e.managerId ?? '', gender: e.gender ?? '',
   education: typeof e.education === 'string' ? e.education : '', experience: typeof e.experience === 'string' ? e.experience : '',
