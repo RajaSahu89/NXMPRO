@@ -104,8 +104,6 @@ export const forgotPassword = asyncHandler(async (req, res) => {
     const token = randomToken();
     await prisma.passwordResetToken.create({ data: { userId: user.id, tokenHash: hashToken(token), expiresAt: new Date(Date.now() + 30 * 60000) } });
     const link = `${env.CLIENT_URL}/forgot-password?token=${token}`;
-    // No email provider is configured (keeps the project free). In development the link is
-    // printed to the server console and returned so you can test the flow.
     console.log(`[password reset] ${user.email}: ${link}`);
     if (!isProd) out.devResetLink = link;
   }
